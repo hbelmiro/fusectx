@@ -13,13 +13,21 @@ func TestCLICommands(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to create temp dir: %v", err)
 	}
-	defer func() { _ = os.RemoveAll(tmpDir) }()
+	defer func() {
+		if err := os.RemoveAll(tmpDir); err != nil {
+			t.Fatalf("failed to remove temp dir: %v", err)
+		}
+	}()
 
 	originalDir, err := os.Getwd()
 	if err != nil {
 		t.Fatalf("failed to get current directory: %v", err)
 	}
-	defer func() { _ = os.Chdir(originalDir) }()
+	defer func() {
+		if err := os.Chdir(originalDir); err != nil {
+			t.Fatalf("failed to restore current directory: %v", err)
+		}
+	}()
 
 	// Get the project root (two levels up from cmd/fusectx)
 	projectRoot := filepath.Join(originalDir, "..", "..")
