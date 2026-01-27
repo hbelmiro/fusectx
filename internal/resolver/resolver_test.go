@@ -19,11 +19,11 @@ const (
 )
 
 type frontmatterTestCase struct {
-		name            string
-		input           string
-		expectedFM      Frontmatter
-		expectedContent string
-		shouldError     bool
+	name            string
+	input           string
+	expectedFM      Frontmatter
+	expectedContent string
+	shouldError     bool
 }
 
 func TestParseFrontmatter(t *testing.T) {
