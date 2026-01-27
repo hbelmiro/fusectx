@@ -84,7 +84,7 @@ When resolving a file, `fusectx` processes content in this order:
 
 1. Content from the recursively resolved `extends` parent chain
 2. Content from each file in the `includes` list, in order
-3. The content of the current file itself
+3. The content of the current file itself, with any inline includes expanded in place
 
 ## Commands
 
@@ -282,6 +282,22 @@ Regular markdown content goes here.
 
 - **`extends`** (string): Path to parent file to inherit from
 - **`includes`** (array): List of file paths to include in order
+
+### Inline Includes
+
+You can include files in the middle of a document using an inline directive:
+
+```markdown
+# Intro
+
+<!-- include: path/to/snippet.md -->
+
+# Next Section
+```
+
+Inline include paths are resolved relative to the current file, just like `extends`
+and `includes`.
+Inline includes are ignored inside fenced code blocks.
 
 ## Examples
 
