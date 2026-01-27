@@ -111,7 +111,7 @@ func TestResolve(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to create temp dir: %v", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	tests := []struct {
 		name     string
@@ -264,7 +264,7 @@ func TestValidateChain(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to create temp dir: %v", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	validFile := filepath.Join(tmpDir, "valid.md")
 	err = os.WriteFile(validFile, []byte("# Valid\nContent"), 0644)
@@ -297,7 +297,7 @@ func TestGetDependencyChain(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to create temp dir: %v", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	files := map[string]string{
 		"root.md": "# Root\nRoot content",

@@ -84,7 +84,7 @@ func Resolve(filePath string, visited map[string]bool) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("error opening file %s: %w", absPath, err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	frontmatter, content, err := ParseFrontmatter(file)
 	if err != nil {
@@ -160,7 +160,7 @@ func GetDependencyChain(filePath string, visited map[string]bool) ([]string, err
 	if err != nil {
 		return nil, fmt.Errorf("error opening file %s: %w", absPath, err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	frontmatter, _, err := ParseFrontmatter(file)
 	if err != nil {

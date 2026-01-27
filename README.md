@@ -1,13 +1,16 @@
 # `fusectx`
 
-A CLI tool that recursively resolves a dependency chain of text files and concatenates them into a single output. Perfect for creating context files for AI assistants from hierarchical configuration files.
+A CLI tool that recursively resolves a dependency chain of text files and
+concatenates them into a single output. Perfect for creating context files for
+AI assistants from hierarchical configuration files.
 
 ## Features
 
 - **Hybrid Model**: Supports both inheritance (`extends`) and composition (`includes`)
 - **YAML Frontmatter**: Configuration directives defined in YAML frontmatter blocks
 - **Circular Dependency Detection**: Prevents infinite loops in dependency chains
-- **Multiple Commands**: Build, clean, validate, initialize, and batch processing capabilities
+- **Multiple Commands**: Build, clean, validate, initialize, and batch
+  processing capabilities
 
 ## Installation
 
@@ -361,7 +364,19 @@ go test ./...
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Ensure all tests pass
-5. Submit a pull request
+2. Clone and set up git hooks:
+
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/fusectx.git
+   cd fusectx
+   ./scripts/setup-hooks.sh
+   ```
+
+3. Install development dependencies:
+   - [pre-commit](https://pre-commit.com/) (`pip install pre-commit`)
+   - [golangci-lint](https://golangci-lint.run/welcome/install/)
+
+4. Create a feature branch
+5. Add tests for new functionality
+6. Ensure all checks pass (pre-commit hook runs automatically)
+7. Submit a pull request

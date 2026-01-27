@@ -13,13 +13,13 @@ func TestCLICommands(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to create temp dir: %v", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	originalDir, err := os.Getwd()
 	if err != nil {
 		t.Fatalf("failed to get current directory: %v", err)
 	}
-	defer os.Chdir(originalDir)
+	defer func() { _ = os.Chdir(originalDir) }()
 
 	// Get the project root (two levels up from cmd/fusectx)
 	projectRoot := filepath.Join(originalDir, "..", "..")
@@ -296,7 +296,7 @@ Main content`
 
 		// Test clean-all with --force flag
 		cmd = exec.Command(binaryPath, "clean-all", cleanDir, "--force")
-		output, err = cmd.Output()
+		_, err = cmd.Output()
 		if err != nil {
 			t.Fatalf("clean --force command failed: %v", err)
 		}

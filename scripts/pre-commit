@@ -1,0 +1,40 @@
+#!/bin/sh
+
+set -e
+
+# Run pre-commit if available, otherwise fall back to manual checks
+if command -v pre-commit >/dev/null 2>&1; then
+    pre-commit run --all-files
+else
+    echo "pre-commit not installed, running manual checks..."
+
+    echo "Checking Go formatting..."
+    unformatted=$(gofmt -l .)
+    if [ -n "$unformatted" ]; then
+        echo "ERROR: Unformatted Go files:"
+        echo "$unformatted"
+        echo "Run 'gofmt -w .' to fix."
+        exit 1
+    fi
+
+    echo "Running Go linter..."
+    if command -v golangci-lint >/dev/null 2>&1; then
+        golangci-lint run ./...
+    else
+        echo "WARNING: golangci-lint not installed, skipping."
+    fi
+
+    echo "Running Markdown linter..."
+    if command -v markdownlint >/dev/null 2>&1; then
+        markdownlint '**/*.md'
+    elif command -v npx >/dev/null 2>&1; then
+        npx markdownlint-cli '**/*.md'
+    else
+        echo "WARNING: markdownlint not installed, skipping."
+    fi
+fi
+
+echo "Running tests..."
+go test ./...
+
+echo "All pre-commit checks passed!"
